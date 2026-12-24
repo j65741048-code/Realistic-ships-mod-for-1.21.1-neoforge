@@ -1,4 +1,4 @@
-// OLYMPIC_CLASS_BUILD_FILE 2.0.0   (build.yml finds this file by this line, whatever the file is called)
+// OLYMPIC_CLASS_BUILD_FILE 2.0.1   (build.yml finds this file by this line, whatever the file is called)
 //
 // Olympic Class: Titanic, Olympic, Britannic and Nomadic - Minecraft 1.21.1, NeoForge
 // Veil is optional and not needed to build: install it next to the mod for real light from the ships' lamps.
@@ -10,7 +10,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.115'
 }
 
-version = '2.0.0'
+version = '2.0.1'
 group = 'com.olympicclass'
 base { archivesName = 'OlympicClass' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -1537,6 +1537,8 @@ public class PersonEntity extends PathfinderMob {
         boolean aboard = aboard() || shipId != null && lost > 0;
         if (aboard) setDeltaMovement(Vec3.ZERO);
         setNoGravity(aboard);
+        // Lifebelts: nobody goes under for good
+        setAirSupply(getMaxAirSupply());
         super.tick();
         if (level() instanceof ServerLevel server) {
             if (isPassenger() || !isAlive()) return;
@@ -1735,12 +1737,6 @@ public class PersonEntity extends PathfinderMob {
             setYHeadRot(yaw);
         }
         setDeltaMovement(v);
-    }
-
-    /** Lifebelts: nobody goes under for good. *@/
-    @Override
-    public boolean canBreatheUnderwater() {
-        return true;
     }
 
     @Override
@@ -6726,7 +6722,7 @@ license = "MIT"
 
 [[mods]]
 modId = "olympicclass"
-version = "2.0.0"
+version = "2.0.1"
 displayName = "Olympic Class"
 logoFile = "olympicclass_icon.png"
 logoBlur = true
